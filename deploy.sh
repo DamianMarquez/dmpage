@@ -24,9 +24,6 @@ cd "$BASE_DIR/client"
 npm ci --include=dev
 npm run build
 
-echo "Copying to httpdocs..."
-cp -r "$BASE_DIR/client/dist/"* "$BASE_DIR/"
-
 echo "Installing server deps..."
 cd "$BASE_DIR/server"
 npm ci --omit=dev
