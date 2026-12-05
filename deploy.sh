@@ -5,8 +5,16 @@ set -euo pipefail
 export PATH="$HOME/.nodenv/shims:$HOME/.nodenv/bin:$PATH"
 eval "$(nodenv init -)" 2>/dev/null || true
 
-# Forzar la versión 20 explícitamente
-export NODENV_VERSION=20
+# Forzar la versión 24 explícitamente
+export NODENV_VERSION=24
+
+# Cortar antes de instalar si Node no es el esperado
+NODE_VERSION="$(node -v)"
+echo "Node $NODE_VERSION / npm $(npm -v)"
+if [[ "$NODE_VERSION" != v24.* ]]; then
+  echo "Error: se esperaba Node 24. Revisá las versiones disponibles con: nodenv versions" >&2
+  exit 1
+fi
 
 BASE_DIR="$(cd "$(dirname "$0")" && pwd)"
 echo "Base dir: $BASE_DIR"

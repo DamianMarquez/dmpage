@@ -16,7 +16,7 @@ if (isPlaceholder) {
 }
 
 // Inicializar el cliente (usando fallbacks para evitar caídas en tiempo de compilación si no hay credenciales)
-// En el prerender no se crea: solo se usa en efectos y eventos del navegador, y Node 20 no trae WebSocket
+// En el prerender no se crea: solo se usa en efectos y eventos del navegador
 export const supabase = import.meta.env.SSR
   ? (null as unknown as SupabaseClient)
   : createClient(
