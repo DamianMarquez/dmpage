@@ -1,3 +1,4 @@
+import { useI18n } from "../../i18n";
 import { LinearProgress } from "@mui/material";
 import { motion } from "framer-motion";
 
@@ -12,6 +13,7 @@ export default function ProgressBar({
   total,
   primaryColor,
 }: Props) {
+  const { t } = useI18n();
   const percentage = (current / total) * 100;
 
   return (
@@ -19,11 +21,11 @@ export default function ProgressBar({
       <div className="experience-progress-header">
         <motion.span
           key={current}
-          initial={{ opacity: 0, y: -6 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           className="experience-progress-label"
         >
-          Proyecto {current} de {total}
+          {t.journey.project} {current} {t.journey.of} {total}
         </motion.span>
 
         <span className="experience-progress-value">

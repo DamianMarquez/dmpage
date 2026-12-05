@@ -314,7 +314,7 @@
     }
 
     .about-hero h1 {
-        font-size: 3rem;
+        font-size: clamp(2.1rem, 9vw, 3rem);
     }
 
     .hero-description {

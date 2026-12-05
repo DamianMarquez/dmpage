@@ -9,6 +9,7 @@ import useExperience from "./useExperience";
 import { useRef } from "react";
 import type { Company } from "./types";
 import "./Experience.css";
+import { useI18n } from "../../i18n";
 
 interface Props {
   companies: Company[];
@@ -17,6 +18,7 @@ interface Props {
 export default function Experience({
   companies,
 }: Props) {
+  const { t } = useI18n();
   const experienceRef = useRef<HTMLElement>(null);
   const companyTimelineRef = useRef<HTMLDivElement>(null);
 
@@ -62,12 +64,11 @@ export default function Experience({
           <header>
 
             <h1 className="experience-carousel-title">
-              Mi experiencia profesional
+              {t.journey.title}
             </h1>
 
             <p className="experience-carousel-intro">
-              Un recorrido por las empresas y proyectos
-              en los que participé durante mi carrera.
+              {t.journey.intro}
             </p>
 
           </header>

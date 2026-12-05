@@ -1,11 +1,10 @@
 import SectionHeader from './SectionHeader';
 
-import ButtonLink from '../components/ButtonLink';
+import ButtonLink from './ButtonLink';
+import { useI18n } from '../i18n';
 
 interface SkillCategory {
   icon: string;
-  title: string;
-  description: string;
   tags: {
     label: string;
     variant?: string;
@@ -15,9 +14,6 @@ interface SkillCategory {
 const skills: SkillCategory[] = [
   {
     icon: '⚙️',
-    title: 'Backend',
-    description:
-      'Specialized in high-performance server-side systems and microservices.',
     tags: [
       { label: 'Go', variant: 'go' },
       { label: 'Java', variant: 'java' },
@@ -30,9 +26,6 @@ const skills: SkillCategory[] = [
 
   {
     icon: '🎨',
-    title: 'Frontend',
-    description:
-      'Building modern, type-safe interfaces with component-driven architecture.',
     tags: [
       { label: 'React', variant: 'react' },
       { label: 'TypeScript', variant: 'react' },
@@ -44,9 +37,6 @@ const skills: SkillCategory[] = [
 
   {
     icon: '🗄️',
-    title: 'Data & Messaging',
-    description:
-      'Experience with both relational and NoSQL databases and async messaging.',
     tags: [
       { label: 'MongoDB' },
       { label: 'SQL Server' },
@@ -58,9 +48,6 @@ const skills: SkillCategory[] = [
 
   {
     icon: '☁️',
-    title: 'DevOps & Cloud',
-    description:
-      'Containerization, CI/CD and cloud deployment across major providers.',
     tags: [
       { label: 'Docker' },
       { label: 'Google Cloud Run' },
@@ -71,9 +58,6 @@ const skills: SkillCategory[] = [
 
   {
     icon: '🤖',
-    title: 'AI & Automation',
-    description:
-      'A lifelong passion — from scripting repetitive tasks years ago to leveraging today’s AI leap to compress months of work into days.',
     tags: [
       { label: 'Power Automate' },
       { label: 'Copilot Studio' },
@@ -84,9 +68,6 @@ const skills: SkillCategory[] = [
 
   {
     icon: '🧑‍🏫',
-    title: 'Leadership & Mentoring',
-    description:
-      'Coaching developers, running onboardings, and helping teams grow while respecting work-life balance.',
     tags: [
       { label: 'Technical Mentoring' },
       { label: 'Code Review' },
@@ -97,22 +78,24 @@ const skills: SkillCategory[] = [
 ];
 
 export default function SkillsSection() {
+  const { t, to } = useI18n();
+
   return (
     <section id="skills">
 
       <SectionHeader
-        index="03"
-        title="Skills"
+        index="05"
+        title={t.skills.title}
       />
 
-      <h2>Tech Stack</h2>
+      <h2>{t.skills.heading}</h2>
 
       <div className="skills-grid">
 
-        {skills.map((skill) => (
+        {skills.map((skill, index) => (
 
           <div
-            key={skill.title}
+            key={skill.icon}
             className="skill-card"
           >
 
@@ -121,11 +104,11 @@ export default function SkillsSection() {
             </div>
 
             <div className="skill-card-title">
-              {skill.title}
+              {t.skills.cards[index].title}
             </div>
 
             <p className="skill-card-description">
-              {skill.description}
+              {t.skills.cards[index].description}
             </p>
 
             <div className="skill-card-tags">
@@ -147,7 +130,7 @@ export default function SkillsSection() {
 
       </div>
         <div style={{ marginTop: '1rem' }}>
-          <ButtonLink to="/sections/skills" label="See More" />
+          <ButtonLink to={to('/sections/skills')} label={t.common.seeMore} />
         </div>
     </section>
   );

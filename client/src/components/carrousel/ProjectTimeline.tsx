@@ -85,7 +85,7 @@ export default function ProjectTimeline({
                   animate={{
                     color: active
                       ? primaryColor
-                      : "#6B7280",
+                      : "#9d9dbd",
                     fontWeight: active ? 700 : 500,
                   }}
                   className="project-timeline-name"

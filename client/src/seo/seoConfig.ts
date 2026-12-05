@@ -1,5 +1,8 @@
 export const siteUrl = "https://marquezdamian.com.ar";
-export const socialImage = `${siteUrl}/og-image.svg`;
+export const socialImages = {
+  es: `${siteUrl}/og-image.png`,
+  en: `${siteUrl}/og-image.en.png`,
+};
 
 export type SeoPageKey =
   | "home"
@@ -81,5 +84,38 @@ export const seoPages: Record<SeoPageKey, SeoPage> = {
     description: "Construí un monolito modular y aprendé cómo el acoplamiento afecta los cambios.",
     heading: "Monolith Mayhem",
     breadcrumb: "Monolith Mayhem",
+  },
+};
+
+/** Textos en inglés de las páginas del portfolio (los juegos solo existen en español). */
+export const seoPagesEn: Partial<Record<SeoPageKey, Pick<SeoPage, "title" | "description" | "breadcrumb">>> = {
+  home: {
+    title: "Damian Marquez | Senior Full Stack Developer",
+    description:
+      "Damian Marquez is a Senior Full Stack Developer, solution architect and technical mentor specialized in Go, Java, React, distributed systems and AI automation.",
+  },
+  about: {
+    title: "About Damian Marquez | Architecture, leadership and mentoring",
+    description:
+      "Damian Marquez’s path through software engineering, solution architecture, technical leadership, mentoring and automation.",
+    breadcrumb: "About",
+  },
+  experience: {
+    title: "Professional experience | Damian Marquez",
+    description:
+      "Damian Marquez’s experience in Go, Java, React, distributed systems, Business Intelligence, cloud, automation and technical leadership.",
+    breadcrumb: "Experience",
+  },
+  skills: {
+    title: "Skills and technologies | Go, Java, React and AI",
+    description:
+      "Damian Marquez’s stack: Go, Java, Spring Boot, React, TypeScript, Node.js, databases, cloud, messaging, AI and automation.",
+    breadcrumb: "Skills",
+  },
+  contact: {
+    title: "Contact | Damian Marquez",
+    description:
+      "Contact Damian Marquez about remote opportunities, consulting, software architecture, technical mentoring and collaborations.",
+    breadcrumb: "Contact",
   },
 };

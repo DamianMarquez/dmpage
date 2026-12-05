@@ -8,14 +8,20 @@ import AboutSection from '../components/AboutSection';
 import ExperienceOverview from '../components/ExperienceOverview';
 import SkillsSection from '../components/SkillsSection';
 import ContactSection from '../components/ContactSection';
+import ZeroToOneSection from '../components/ZeroToOneSection';
+import ProjectsSection from '../components/ProjectsSection';
 import Footer from '../components/Footer';
 import LoginModal from '../components/LoginModal';
 import SeoHead from '../seo/SeoHead';
 
 import { useIntersectionAnimation } from '../hooks/useIntersectionAnimation';
+import { useSpotlight } from '../hooks/useSpotlight';
 
 export default function HomePage() {
-  useIntersectionAnimation('.exp-item, .skill-card');
+  useIntersectionAnimation(
+    'main section:not(#hero) .section-header, main section:not(#hero) > h2, .about-text p, .detail-item, .project-case, .experience-overview-stat, .experience-overview-card, .skill-card, .contact-card'
+  );
+  useSpotlight('.project-case, .skill-card, .experience-overview-card');
 
   const [user, setUser] = useState<User | null>(null);
   const [isLoginOpen, setIsLoginOpen] = useState(false);
@@ -45,6 +51,8 @@ export default function HomePage() {
       <main>
         <Hero />
         <AboutSection />
+        <ZeroToOneSection />
+        <ProjectsSection />
         <ExperienceOverview />
         <SkillsSection />
         <ContactSection />

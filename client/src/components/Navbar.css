@@ -47,7 +47,7 @@ nav {
 }
 
 /* Mobile */
-@media (max-width: 768px) {
+@media (max-width: 1024px) {
 
   nav {
     padding: 1rem;
@@ -113,3 +113,21 @@ nav {
 
 }
 /* Responsive adjustments will be managed in parent CSS for breakpoint control */
+
+
+/* Selector de idioma */
+.lang-switch { display: inline-flex; gap: 0.25rem; }
+.lang-switch a {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.72rem;
+  color: var(--muted);
+  text-decoration: none;
+  padding: 0.2rem 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+}
+.lang-switch a[aria-current="true"] { color: var(--accent); border-color: var(--accent); }
+.page-lang-switch { position: absolute; top: 1.25rem; right: 1.25rem; z-index: 1000; }
+
+.nav-links { gap: 1.5rem; }
+.nav-links a { white-space: nowrap; }

@@ -1,3 +1,4 @@
+import { useI18n } from "../../i18n";
 import { Card } from "@mui/material";
 import LanguageIcon from "@mui/icons-material/Language";
 import { motion, AnimatePresence } from "framer-motion";
@@ -10,6 +11,7 @@ interface Props {
 }
 
 export default function CompanyHeader({ company }: Props) {
+  const { t } = useI18n();
   return (
     <div className="company-header-wrapper">
       <AnimatePresence initial={false} mode="sync">
@@ -106,7 +108,7 @@ export default function CompanyHeader({ company }: Props) {
                     }}
                   >
                     <LanguageIcon fontSize="small" />
-                    Sitio web
+                    {t.journey.website}
                   </motion.a>
                 )}
               </div>

@@ -1,8 +1,12 @@
+import { useI18n } from '../i18n';
+
 export default function Footer() {
-    return (
-      <footer>
-        <p>© 2025 Damian Marquez</p>
-        <p>Senior Full Stack Developer · Buenos Aires, Argentina</p>
-      </footer>
-    );
-  }
+  const { t } = useI18n();
+
+  return (
+    <footer>
+      <p>© {new Date().getFullYear()} Damian Marquez</p>
+      <p>{t.footer.role}</p>
+    </footer>
+  );
+}

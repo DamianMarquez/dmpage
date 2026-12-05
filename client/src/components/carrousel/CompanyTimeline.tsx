@@ -1,3 +1,4 @@
+import { useI18n } from "../../i18n";
 import { forwardRef, useCallback, useEffect, useRef, useState } from "react";
 import { IconButton } from "@mui/material";
 import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
@@ -17,6 +18,7 @@ const CompanyTimeline = forwardRef<HTMLDivElement, Props>(function CompanyTimeli
   currentIndex,
   onSelect,
 }, forwardedRef) {
+  const { t } = useI18n();
   const scrollRef = useRef<HTMLDivElement>(null);
   const activeRef = useRef<HTMLButtonElement | null>(null);
   const [hasOverflow, setHasOverflow] = useState(false);
@@ -82,7 +84,7 @@ const CompanyTimeline = forwardRef<HTMLDivElement, Props>(function CompanyTimeli
       <div ref={scrollRef} className="company-timeline-viewport">
         {hasOverflow && (
           <IconButton
-            aria-label="Desplazar empresas hacia la izquierda"
+            aria-label={t.journey.scrollLeft}
             className="company-timeline-arrow company-timeline-arrow-left"
             disabled={!canScrollLeft}
             onClick={() => scrollBy(-240)}
@@ -143,7 +145,7 @@ const CompanyTimeline = forwardRef<HTMLDivElement, Props>(function CompanyTimeli
                   animate={{
                     color: active
                       ? company.primaryColor
-                      : "#6B7280",
+                      : "#9d9dbd",
                     fontWeight: active ? 700 : 500,
                   }}
                   className="company-timeline-name"
@@ -185,7 +187,7 @@ const CompanyTimeline = forwardRef<HTMLDivElement, Props>(function CompanyTimeli
 
         {hasOverflow && (
           <IconButton
-            aria-label="Desplazar empresas hacia la derecha"
+            aria-label={t.journey.scrollRight}
             className="company-timeline-arrow company-timeline-arrow-right"
             disabled={!canScrollRight}
             onClick={() => scrollBy(240)}

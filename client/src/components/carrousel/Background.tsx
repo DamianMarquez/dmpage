@@ -16,7 +16,7 @@ export default function Background({
   return (
     <motion.div
       variants={backgroundAnimation}
-      initial="initial"
+      initial={false}
       animate="animate"
       className="experience-background"
       style={{

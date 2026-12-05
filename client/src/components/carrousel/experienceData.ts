@@ -1,6 +1,8 @@
+import type { Lang } from "../../i18n";
+import { companyTextEn, projectTextEn } from "./experienceData.en";
 import type { Company } from "./types";
 
-export const companies: Company[] = [
+const companiesEs: Company[] = [
   {
     id: "teamcubation",
     company: "Teamcubation",
@@ -20,8 +22,8 @@ export const companies: Company[] = [
     projects: [
       {
         id: "teamcubation-mentoring",
-        name: "Talent Development Program",
-        subtitle: "Mentoring, technical leadership y delivery real",
+        name: "Programa de desarrollo de talento",
+        subtitle: "Mentoring, liderazgo técnico y entregas reales",
         period: "2022 - Actualidad",
         description: "Programa de formación y crecimiento técnico para nuevos desarrolladores, con coaching, code reviews, guía arquitectónica, feedback continuo y participación en proyectos reales.",
         achievements: ["6 waves y 36+ personas mentoreadas", "Evolución de perfiles entry-level hacia responsabilidades Semi-Senior", "Coordinación técnica durante la entrega de productos"],
@@ -29,7 +31,7 @@ export const companies: Company[] = [
       },
       {
         id: "teamcubation-automation",
-        name: "Internal Platforms & BoostersAI",
+        name: "Plataformas internas y BoostersAI",
         subtitle: "Automatización y AI para procesos internos",
         period: "2022 - Actualidad",
         description: "Supervisión y contribución en herramientas de QA, onboarding, generación de usuarios y perfiles, sincronización multi-base, cálculo de riesgo y capacitación en automatización para perfiles no técnicos.",
@@ -41,7 +43,7 @@ export const companies: Company[] = [
   {
     id: "globant-cabify",
     company: "Globant",
-    client: "Cabify · COPs · Driver Acquisition",
+    client: "Cliente: Cabify (COPs · Driver Acquisition), a través de Globant",
     role: "Full Stack GoLang / Java Developer SSR",
     from: "Abril 2021",
     to: "Noviembre 2022",
@@ -60,10 +62,10 @@ export const companies: Company[] = [
       {
         id: "globant-harvey",
         name: "Harvey",
-        subtitle: "Harassment request processing",
+        subtitle: "Procesamiento de denuncias de acoso",
         period: "2021 - 2022",
-        description: "Sistema para recibir y procesar solicitudes de harassment, resolverlas y crear tickets en Zendesk con el resultado del proceso.",
-        achievements: ["Maintainer Website frontend y backend", "Harvey Process Server", "Zendesk form integrado al flujo"],
+        description: "Sistema para recibir y procesar denuncias de acoso, resolverlas y crear tickets en Zendesk con el resultado del proceso.",
+        achievements: ["Mantenimiento del sitio web, frontend y backend", "Harvey Process Server", "Zendesk form integrado al flujo"],
         technologies: ["GoLang", "Java", "Node.js", "Zendesk", "Docker", "Google Cloud Run"],
       },
       {
@@ -73,7 +75,7 @@ export const companies: Company[] = [
         period: "2021 - 2022",
         description: "Conjunto de servicios para centralizar datos del área de COPs, filtrar mensajes de Reservas, completar información desde otras aplicaciones y publicar eventos mediante APIs y sistemas de mensajería.",
         achievements: ["Intermediación entre aplicaciones heterogéneas y el CORE", "Sincronización basada en eventos", "Integraciones con Kibana, Elastic, Rollbar y Amplitude"],
-        technologies: ["GoLang", "gRPC", "Messaging", "Groovy", "Java", "Docker", "GitLab", "Google Cloud Run"],
+        technologies: ["GoLang", "gRPC", "Mensajería", "Groovy", "Java", "Docker", "GitLab", "Google Cloud Run"],
       },
     ],
   },
@@ -97,8 +99,8 @@ export const companies: Company[] = [
     projects: [
       {
         id: "baufest-bbva-fullstack",
-        name: "BBVA Full Stack Development",
-        subtitle: "Enterprise banking systems",
+        name: "Desarrollo Full Stack para BBVA",
+        subtitle: "Sistemas bancarios corporativos",
         period: "2020 - 2021",
         description: "Desarrollo y mantenimiento de soluciones full stack para BBVA, trabajando sobre aplicaciones empresariales y distintos niveles del stack.",
         achievements: ["Evolución de aplicaciones Java legacy", "Desarrollo con Spring y Spring Boot", "Participación en capacitación y onboarding"],
@@ -109,7 +111,7 @@ export const companies: Company[] = [
   {
     id: "adamat",
     company: "ADAMAT S.A.",
-    role: "Systems Administration Manager",
+    role: "Gerente de Administración y Sistemas",
     from: "Abril 2017",
     to: "Febrero 2020",
     location: "Capital Federal, Argentina",
@@ -125,24 +127,24 @@ export const companies: Company[] = [
     projects: [
       {
         id: "adamat-management",
-        name: "Systems & Administration Management",
-        subtitle: "Operations, people y business coordination",
+        name: "Gestión de Sistemas y Administración",
+        subtitle: "Operaciones, personas y coordinación del negocio",
         period: "2017 - 2020",
         description: "Responsabilidad sobre la planificación, organización y control del área de Sistemas y Administración, coordinando necesidades operativas, estructura, compras, personal y soporte a la dirección.",
         achievements: ["Definición de objetivos y estructura organizacional", "Liderazgo del equipo y supervisión de actividades", "Asesoramiento en contratación, capacitación y decisiones administrativas"],
-        technologies: ["Systems Management", "Team Leadership", "Strategic Planning", "Operations"],
+        technologies: ["Gestión de sistemas", "Liderazgo de equipos", "Planificación estratégica", "Operaciones"],
       },
     ],
   },
   {
     id: "coca-cola-latam",
-    company: "The Coca-Cola Company",
-    client: "Process Technologies · LATAM",
+    company: "Process Technologies",
+    client: "Cliente: Coca-Cola LATAM, a través de Process Technologies",
     role: "Business Intelligence Project Lead",
     from: "Diciembre 2006",
     to: "Abril 2017",
     location: "Argentina · South Latin · Latin Center",
-    logo: "https://media.licdn.com/dms/image/v2/C4E0BAQG9DyJxSdVmTA/company-logo_200_200/company-logo_200_200/0/1631363156476/cocacolafemsa_logo?e=1792022400&v=beta&t=qBroAfUZbmdVJ0kcUZ6NU2wHbACnaSnbQhoRd16iq_E",
+    logo: "",
     primaryColor: "#e86b82",
     secondaryColor: "#3a222c",
     summary: "Más de diez años liderando iniciativas de BI, migraciones de datos, herramientas de análisis y soporte regional para distintos países de Latinoamérica.",
@@ -155,22 +157,35 @@ export const companies: Company[] = [
     projects: [
       {
         id: "coca-cola-data",
-        name: "Data Centralization & Migration",
-        subtitle: "Regional data foundations",
+        name: "Centralización y migración de datos",
+        subtitle: "Bases de datos regionales",
         period: "2007 - 2014",
         description: "Centralización, migración y unificación de bases de Argentina, Perú y Chile, y evolución posterior hacia una base global para South Latin y Latin Center.",
         achievements: ["Centralización de MSSQL 2000", "Migración hacia MSSQL 2005 y DB Global", "Unificación de información regional y estabilización de procesos"],
-        technologies: ["MSSQL 2000", "MSSQL 2005", "DB Global", "Data Migration", "Master Data"],
+        technologies: ["MSSQL 2000", "MSSQL 2005", "DB Global", "Migración de datos", "Master Data"],
       },
       {
         id: "coca-cola-bi",
-        name: "BI Support & Value Chain Analysis",
-        subtitle: "Support, analytics y team growth",
+        name: "Soporte de BI y Value Chain Analysis",
+        subtitle: "Soporte, analítica y crecimiento del equipo",
         period: "2008 - 2017",
         description: "Creación y liderazgo del área de soporte de BI para South Latin y Latin Center, acompañando aplicaciones, QlikView, pricing, costos, descuentos y Value Chain Analysis.",
         achievements: ["Expansión de cobertura regional", "Crecimiento del equipo de 1 a 4 personas", "Implementación y estabilización de herramientas de BI para LATAM"],
-        technologies: ["QlikView", "BI", "SQL Server", "Pricing", "Value Chain Analysis", "Team Leadership"],
+        technologies: ["QlikView", "BI", "SQL Server", "Pricing", "Value Chain Analysis", "Liderazgo de equipos"],
       },
     ],
   },
 ];
+
+const companiesEn: Company[] = companiesEs.map((company) => ({
+  ...company,
+  ...companyTextEn[company.id],
+  projects: company.projects.map((project) => ({
+    ...project,
+    ...projectTextEn[project.id],
+  })),
+}));
+
+export function getCompanies(lang: Lang): Company[] {
+  return lang === "en" ? companiesEn : companiesEs;
+}

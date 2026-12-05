@@ -1,3 +1,4 @@
+import { useI18n } from "../../i18n";
 import {
   Card,
   Chip,
@@ -23,6 +24,7 @@ export default function ProjectCard({
   project,
   primaryColor,
 }: Props) {
+  const { t } = useI18n();
   return (
     <div className="project-card-wrapper">
       <AnimatePresence initial={false} mode="sync">
@@ -123,7 +125,7 @@ export default function ProjectCard({
                     />
 
                     <h3 className="project-card-section-title">
-                      Logros
+                      {t.journey.achievements}
                     </h3>
 
                   </div>
@@ -134,10 +136,7 @@ export default function ProjectCard({
 
                       <motion.li
                         key={item}
-                        initial={{
-                          opacity: 0,
-                          x: -20,
-                        }}
+                        initial={false}
                         animate={{
                           opacity: 1,
                           x: 0,
@@ -169,7 +168,7 @@ export default function ProjectCard({
             <div className="project-card-technologies">
 
               <h3 className="project-card-section-title">
-                Tecnologías
+                {t.journey.technologies}
               </h3>
 
               <div className="project-card-tech-list">
@@ -215,7 +214,7 @@ export default function ProjectCard({
                       }}
                       key={image}
                       src={image}
-                      alt={`${project.name} — proyecto de Damian Marquez`}
+                      alt={`${project.name} — ${t.journey.imageAlt}`}
                       loading="lazy"
                       decoding="async"
                       className="project-card-image"

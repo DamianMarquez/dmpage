@@ -1,4 +1,4 @@
-import { createClient } from '@supabase/supabase-js';
+import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL || '';
 const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY || '';
@@ -16,7 +16,10 @@ if (isPlaceholder) {
 }
 
 // Inicializar el cliente (usando fallbacks para evitar caídas en tiempo de compilación si no hay credenciales)
-export const supabase = createClient(
-  isPlaceholder ? 'https://placeholder-project-url.supabase.co' : supabaseUrl,
-  isPlaceholder ? 'placeholder-key-value' : supabaseAnonKey
-);
+// En el prerender no se crea: solo se usa en efectos y eventos del navegador, y Node 20 no trae WebSocket
+export const supabase = import.meta.env.SSR
+  ? (null as unknown as SupabaseClient)
+  : createClient(
+      isPlaceholder ? 'https://placeholder-project-url.supabase.co' : supabaseUrl,
+      isPlaceholder ? 'placeholder-key-value' : supabaseAnonKey
+    );

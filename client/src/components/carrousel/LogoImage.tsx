@@ -27,6 +27,9 @@ export default function LogoImage({
       src={src}
       alt={alt}
       className={className}
+      ref={(image) => {
+        if (image?.complete && image.naturalWidth === 0) setFailedSrc(src);
+      }}
       onError={() => setFailedSrc(src)}
     />
   );

@@ -10,12 +10,16 @@
     <meta property="og:title" content="Blog de ingeniería de software | Damian Marquez" />
     <meta property="og:description" content="Ideas prácticas sobre arquitectura de software, sistemas distribuidos, Go, Java, AI y mentoring." />
     <meta property="og:url" content="https://marquezdamian.com.ar/blog" />
-    <meta property="og:image" content="https://marquezdamian.com.ar/og-image.svg" />
+    <meta property="og:image" content="https://marquezdamian.com.ar/og-image.png" />
     <meta property="og:locale" content="es_AR" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <link rel="alternate" hreflang="es" href="https://marquezdamian.com.ar/blog" />
+    <link rel="alternate" hreflang="en" href="https://marquezdamian.com.ar/en/blog" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Blog de ingeniería de software | Damian Marquez" />
     <meta name="twitter:description" content="Ideas prácticas sobre arquitectura de software, sistemas distribuidos, Go, Java, AI y mentoring." />
-    <meta name="twitter:image" content="https://marquezdamian.com.ar/og-image.svg" />
+    <meta name="twitter:image" content="https://marquezdamian.com.ar/og-image.png" />
     <script id="seo-jsonld" type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -67,7 +71,7 @@
         overflow: hidden;
         opacity: 0;
         transform: translateY(30px);
-        animation: cardFadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        animation: cardFadeUp 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
       }
 
       .blog-card::before {
@@ -161,6 +165,17 @@
         color: var(--accent);
         font-size: .85rem;
         text-decoration: none;
+      }
+
+      .blog-lang {
+        position: absolute;
+        top: 1.25rem;
+        right: 1.5rem;
+        font-family: 'DM Mono', monospace;
+        font-size: 0.75rem;
+        color: var(--muted);
+        text-decoration: none;
+        z-index: 3;
       }
 
       .btn-back {
@@ -262,6 +277,8 @@
     <!-- Background dynamic elements -->
     <div class="blog-orb blog-orb1"></div>
     <div class="blog-orb blog-orb2"></div>
+
+    <a href="/en/blog" hreflang="en" class="blog-lang">EN</a>
 
     <div class="blog-container">
       <div class="blog-card">

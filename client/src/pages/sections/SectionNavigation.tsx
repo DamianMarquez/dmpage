@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import "./SectionNavigation.css";
+import { useI18n } from "../../i18n";
 
 export interface NavigationItem {
   id: string;
@@ -11,6 +12,7 @@ interface Props {
 }
 
 export default function SectionNavigation({ items }: Props) {
+  const { t } = useI18n();
   const [active, setActive] = useState(items[0]?.id);
 
   useEffect(() => {
@@ -41,7 +43,7 @@ export default function SectionNavigation({ items }: Props) {
     <aside className="section-navigation">
 
       <span className="navigation-title">
-        On this page
+        {t.common.onThisPage}
       </span>
 
       <nav>

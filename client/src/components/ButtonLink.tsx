@@ -8,7 +8,7 @@ type Props = {
 export default function ButtonLink({ to, label }: Props) {
   return (
     <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
-      <Link to={to} style={{ padding: '0.5rem 1rem', textDecoration: 'none', border: '1px solid #ccc', borderRadius: '4px', color: '#333' }}>
+      <Link to={to} className="btn btn-ghost">
         {label}
       </Link>
     </div>

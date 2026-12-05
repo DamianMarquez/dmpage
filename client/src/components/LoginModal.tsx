@@ -1,5 +1,6 @@
 import React, { useRef, useEffect } from 'react';
 import { supabase } from '../supabaseClient';
+import { useI18n } from '../i18n';
 
 interface LoginModalProps {
   isOpen: boolean;
@@ -7,6 +8,7 @@ interface LoginModalProps {
 }
 
 export default function LoginModal({ isOpen, onClose }: LoginModalProps) {
+  const { t } = useI18n();
   const dialogRef = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
@@ -68,7 +70,7 @@ export default function LoginModal({ isOpen, onClose }: LoginModalProps) {
 
       if (error) {
         console.error('Error de Supabase Auth:', error.message);
-        alert(`Error al iniciar sesión: ${error.message}`);
+        alert(`${t.login.error}: ${error.message}`);
       }
     } catch (err: unknown) {
       console.error('Error de conexión con Supabase:', err);
@@ -82,7 +84,7 @@ export default function LoginModal({ isOpen, onClose }: LoginModalProps) {
       className="login-dialog"
     >
       <div className="login-modal-content">
-        <button className="login-modal-close" onClick={onClose} aria-label="Cerrar modal">
+        <button className="login-modal-close" onClick={onClose} aria-label={t.login.close}>
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <line x1="18" y1="6" x2="6" y2="18"></line>
             <line x1="6" y1="6" x2="18" y2="18"></line>
@@ -90,9 +92,9 @@ export default function LoginModal({ isOpen, onClose }: LoginModalProps) {
         </button>
 
         <div className="login-modal-header">
-          <span className="login-modal-tag">// auth portal</span>
-          <h2>Iniciar Sesión</h2>
-          <p>Accede para explorar funciones exclusivas y mentoría personalizada.</p>
+          <span className="login-modal-tag">{t.login.tag}</span>
+          <h2>{t.login.title}</h2>
+          <p>{t.login.description}</p>
         </div>
 
         <div className="login-modal-body">
@@ -115,12 +117,12 @@ export default function LoginModal({ isOpen, onClose }: LoginModalProps) {
                 d="M12.24 22.44c2.81 0 5.43-.93 7.24-2.52l-3.22-3.22c-1.04.7-2.38 1.125-4.02 1.125-3.094 0-5.6-2.506-5.6-5.6l-3.22 3.22c1.92 3.89 5.89 6.995 8.82 6.995z"
               />
             </svg>
-            <span>Continuar con Google</span>
+            <span>{t.login.google}</span>
           </button>
         </div>
 
         <div className="login-modal-footer">
-          <p>Conexión segura cifrada provista por Supabase.</p>
+          <p>{t.login.secure}</p>
         </div>
       </div>
     </dialog>

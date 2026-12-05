@@ -1,3 +1,4 @@
+import { useI18n } from "../../i18n";
 import {
   Button,
   IconButton,
@@ -33,6 +34,7 @@ export default function Navigation({
   disableNext,
   primaryColor,
 }: Props) {
+  const { t } = useI18n();
   return (
     <motion.div
       layout
@@ -42,7 +44,7 @@ export default function Navigation({
       <div className="experience-navigation-group">
 
         {onFirst && (
-          <Tooltip title="Primer proyecto">
+          <Tooltip title={t.journey.first}>
             <span>
               <IconButton
                 onClick={onFirst}
@@ -67,7 +69,7 @@ export default function Navigation({
             },
           }}
         >
-          Anterior
+          {t.journey.previous}
         </Button>
 
       </div>
@@ -80,7 +82,7 @@ export default function Navigation({
 
         <span>
 
-          ← Anterior
+          ← {t.journey.previous}
 
         </span>
 
@@ -88,7 +90,7 @@ export default function Navigation({
 
         <span>
 
-          Siguiente →
+          {t.journey.next} →
 
         </span>
 
@@ -111,11 +113,11 @@ export default function Navigation({
             },
           }}
         >
-          Siguiente
+          {t.journey.next}
         </Button>
 
         {onLast && (
-          <Tooltip title="Último proyecto">
+          <Tooltip title={t.journey.last}>
             <span>
               <IconButton
                 onClick={onLast}

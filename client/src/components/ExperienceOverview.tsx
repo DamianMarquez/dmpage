@@ -1,39 +1,39 @@
 import { Link } from "react-router-dom";
 import type { CSSProperties } from "react";
 import SectionHeader from "./SectionHeader";
-import { companies } from "./carrousel/experienceData";
+import CountUp from "./CountUp";
+import { getCompanies } from "./carrousel/experienceData";
+import { useI18n } from "../i18n";
 import "./carrousel/Experience.css";
 
-const stats = [
-  { value: "18+", label: "años de experiencia" },
-  { value: "36+", label: "developers mentoreados" },
-  { value: "6", label: "waves de formación" },
-  { value: "5", label: "contextos profesionales" },
-];
+const statValues = ["20", "36+", "6", "5"];
 
 export default function ExperienceOverview() {
+  const { lang, t, to } = useI18n();
+  const companies = getCompanies(lang);
+
   return (
     <section id="experience" className="experience-overview">
-      <SectionHeader index="02" title="Experience" />
+      <SectionHeader index="04" title={t.overview.title} />
 
       <div className="experience-overview-heading">
         <div>
-          <h2>Career Journey</h2>
-          <p>
-            Desarrollo sistemas, acompaño equipos y convierto problemas complejos
-            en soluciones que pueden crecer.
-          </p>
+          <h2>{t.overview.heading}</h2>
+          <p>{t.overview.intro}</p>
         </div>
-        <Link className="experience-overview-link" to="/sections/experience">
-          Ver recorrido completo <span aria-hidden="true">→</span>
+        <Link className="experience-overview-link" to={to('/sections/experience')}>
+          {t.overview.link} <span aria-hidden="true">→</span>
         </Link>
       </div>
 
       <div className="experience-overview-stats">
-        {stats.map((stat) => (
-          <div className="experience-overview-stat" key={stat.label}>
-            <strong>{stat.value}</strong>
-            <span>{stat.label}</span>
+        {statValues.map((value, index) => (
+          <div className="experience-overview-stat" key={t.overview.stats[index]}>
+            <strong>
+              <CountUp value={parseInt(value, 10)} />
+              {value.endsWith("+") && "+"}
+            </strong>
+            <span>{t.overview.stats[index]}</span>
           </div>
         ))}
       </div>
@@ -41,7 +41,7 @@ export default function ExperienceOverview() {
       <div className="experience-overview-grid">
         {companies.map((company) => (
           <article
-            className="experience-overview-card"
+            className={`experience-overview-card${company.id === "adamat" ? " is-featured" : ""}`}
             key={company.id}
             style={{ "--company-accent": company.primaryColor } as CSSProperties}
           >
@@ -50,6 +50,7 @@ export default function ExperienceOverview() {
               <span>{company.location}</span>
             </div>
             <h3>{company.company}</h3>
+            {company.id === "adamat" && <p className="experience-overview-highlight">{t.overview.managementTag}</p>}
             {company.client && <p className="experience-overview-client">{company.client}</p>}
             <p className="experience-overview-role">{company.role}</p>
             <p className="experience-overview-summary">{company.summary}</p>

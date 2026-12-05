@@ -1,17 +1,20 @@
 import SectionHeader from './SectionHeader';
+import { useI18n } from '../i18n';
 
 export default function ContactSection() {
+  const { t } = useI18n();
+
   return (
     <section id="contact">
-      <SectionHeader index="04" title="Contact" />
+      <SectionHeader index="06" title={t.contact.title} />
 
       <div className="contact-card">
-        <h2>Let's work together</h2>
+        <h2>{t.contact.heading}</h2>
 
         <p>
-          Open to remote opportunities, consulting, and interesting collaborations.
+          {t.contact.line1}
           <br />
-          Don't hesitate to reach out.
+          {t.contact.line2}
         </p>
 
         <div className="contact-links">
@@ -19,7 +22,7 @@ export default function ContactSection() {
             href="mailto:marquez.damian@outlook.com"
             className="btn btn-primary"
           >
-            ✉ Email Me
+            {t.contact.email}
           </a>
 
           <a
@@ -28,6 +31,19 @@ export default function ContactSection() {
             className="btn btn-ghost"
           >
             LinkedIn
+          </a>
+
+          <a
+            href="https://github.com/DamianMarquez"
+            target="_blank"
+            rel="noreferrer"
+            className="btn btn-ghost"
+          >
+            GitHub
+          </a>
+
+          <a href={t.contact.cvFile} download className="btn btn-ghost">
+            {t.contact.cv}
           </a>
         </div>
       </div>

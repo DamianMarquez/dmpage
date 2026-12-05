@@ -63,7 +63,7 @@
   line-height: 1;
 }
 
-.experience-overview-stat span {
+.experience-overview-stat > span {
   display: block;
   margin-top: .5rem;
   color: var(--muted);
@@ -86,12 +86,10 @@
   border-top: 2px solid var(--company-accent);
   border-radius: .5rem;
   background: rgb(17 17 24 / 72%);
-  transition: border-color .2s ease, transform .2s ease;
 }
 
 .experience-overview-card:hover {
   border-color: var(--company-accent);
-  transform: translateY(-3px);
 }
 
 .experience-overview-card-topline {
@@ -608,4 +606,13 @@
   .project-timeline-button { width: 7.5rem; }
   .project-timeline-connector { width: 3rem; }
   .experience-navigation-group { width: 100%; justify-content: center; }
+}
+
+.experience-overview-card.is-featured { border-color: var(--company-accent); }
+.experience-overview-highlight {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--company-accent);
 }
