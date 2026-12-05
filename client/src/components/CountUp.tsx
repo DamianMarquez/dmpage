@@ -18,7 +18,7 @@ export default function CountUp({ value }: { value: number }) {
       let start: number | undefined;
       const step = (now: number) => {
         start ??= now;
-        const progress = Math.min(1, (now - start) / 1100);
+        const progress = Math.min(1, (now - start) / 1800);
         setShown(Math.round(value * (1 - (1 - progress) ** 3)));
         if (progress < 1) frame = requestAnimationFrame(step);
       };

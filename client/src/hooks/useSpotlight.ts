@@ -24,8 +24,8 @@ export function useSpotlight(selector: string) {
       const y = (event.clientY - box.top) / box.height;
       card.style.setProperty('--mx', `${x * 100}%`);
       card.style.setProperty('--my', `${y * 100}%`);
-      card.style.setProperty('--rx', `${(0.5 - y) * 4}deg`);
-      card.style.setProperty('--ry', `${(x - 0.5) * 4}deg`);
+      card.style.setProperty('--rx', `${(0.5 - y) * 10}deg`);
+      card.style.setProperty('--ry', `${(x - 0.5) * 10}deg`);
     };
 
     document.addEventListener('pointermove', onMove, { passive: true });

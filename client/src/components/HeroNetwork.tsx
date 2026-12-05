@@ -3,8 +3,8 @@ import { prefersReducedMotion } from '../hooks/motion';
 
 type Node = { x: number; y: number; vx: number; vy: number };
 
-const LINK_DISTANCE = 130;
-const POINTER_DISTANCE = 180;
+const LINK_DISTANCE = 150;
+const POINTER_DISTANCE = 260;
 
 /** Nodos conectados detrás del hero. Decorativo: se pausa fuera de pantalla. */
 export default function HeroNetwork() {
@@ -30,11 +30,11 @@ export default function HeroNetwork() {
       canvas.width = width * ratio;
       canvas.height = height * ratio;
       context.setTransform(ratio, 0, 0, ratio, 0, 0);
-      nodes = Array.from({ length: width < 600 ? 28 : 70 }, () => ({
+      nodes = Array.from({ length: width < 600 ? 40 : 120 }, () => ({
         x: Math.random() * width,
         y: Math.random() * height,
-        vx: (Math.random() - 0.5) * 0.35,
-        vy: (Math.random() - 0.5) * 0.35,
+        vx: (Math.random() - 0.5) * 0.8,
+        vy: (Math.random() - 0.5) * 0.8,
       }));
     };
 
@@ -59,12 +59,23 @@ export default function HeroNetwork() {
         if (node.x < 0 || node.x > width) node.vx *= -1;
         if (node.y < 0 || node.y > height) node.vy *= -1;
 
-        for (let other = index + 1; other < nodes.length; other++) link(node, nodes[other], LINK_DISTANCE, 0.35);
-        if (pointer) link(pointer, node, POINTER_DISTANCE, 0.8);
+        // El cursor atrae a los nodos cercanos
+        if (pointer) {
+          const dx = pointer.x - node.x;
+          const dy = pointer.y - node.y;
+          const distance = Math.hypot(dx, dy);
+          if (distance > 40 && distance < POINTER_DISTANCE) {
+            node.x += (dx / distance) * 0.6;
+            node.y += (dy / distance) * 0.6;
+          }
+        }
 
-        context.globalAlpha = 0.6;
+        for (let other = index + 1; other < nodes.length; other++) link(node, nodes[other], LINK_DISTANCE, 0.5);
+        if (pointer) link(pointer, node, POINTER_DISTANCE, 1);
+
+        context.globalAlpha = 0.85;
         context.beginPath();
-        context.arc(node.x, node.y, 1.8, 0, Math.PI * 2);
+        context.arc(node.x, node.y, 2.2, 0, Math.PI * 2);
         context.fill();
       });
 

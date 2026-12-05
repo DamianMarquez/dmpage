@@ -11,7 +11,7 @@ export function useIntersectionAnimation(selector: string) {
         entries
           .filter((entry) => entry.isIntersecting)
           .forEach((entry, order) => {
-            (entry.target as HTMLElement).style.setProperty('--reveal-delay', `${order * 90}ms`);
+            (entry.target as HTMLElement).style.setProperty('--reveal-delay', `${order * 140}ms`);
             entry.target.classList.add('visible');
             observer.unobserve(entry.target);
           });
